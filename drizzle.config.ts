@@ -1,11 +1,14 @@
 import { defineConfig } from 'drizzle-kit';
+import { existsSync } from 'fs';
 
-process.loadEnvFile();
+if (existsSync('.env')) {
+  process.loadEnvFile();
+}
 
 export default defineConfig({
   dialect: 'postgresql',
-  schema: './src/schema.ts',   // где описаны таблицы
-  out: './drizzle',            // куда складывать миграции
+  schema: './src/schema.ts',   
+  out: './drizzle',            
   dbCredentials: {
     url: process.env.DATABASE_URL!,
   },
